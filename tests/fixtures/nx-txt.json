@@ -1,0 +1,1 @@
+{"Status":3,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":[{"name":"nonexistent-xyz-12345.co.uk","type":16}],"Authority":[{"name":"co.uk","type":6,"TTL":10800,"data":"dns1.nic.uk. hostmaster.nominet.org.uk. 1797351311 900 300 2419200 10800"}]}

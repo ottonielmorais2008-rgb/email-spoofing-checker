@@ -1,0 +1,1 @@
+{"Status":0,"TC":false,"RD":true,"RA":true,"AD":true,"CD":false,"Question":[{"name":"gov.uk","type":15}],"Authority":[{"name":"gov.uk","type":6,"TTL":3600,"data":"dns1.nic.uk. hostmaster.nominet.org.uk. 1797351303 900 300 2419200 3600"}]}

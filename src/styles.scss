@@ -1,0 +1,196 @@
+// GOV.UK Frontend styles, loading only the parts this site uses.
+// GDS Transport is licensed for GOV.UK services only, so this independent project uses the Arial fallback.
+@use "govuk-frontend/dist/govuk/base" as * with (
+  $govuk-font-family: (arial, sans-serif),
+  $govuk-assets-path: "/"
+);
+@use "govuk-frontend/dist/govuk/core";
+@use "govuk-frontend/dist/govuk/objects";
+@use "govuk-frontend/dist/govuk/components/button";
+@use "govuk-frontend/dist/govuk/components/details";
+@use "govuk-frontend/dist/govuk/components/footer";
+@use "govuk-frontend/dist/govuk/components/notification-banner";
+@use "govuk-frontend/dist/govuk/components/phase-banner";
+@use "govuk-frontend/dist/govuk/components/skip-link";
+@use "govuk-frontend/dist/govuk/components/summary-list";
+@use "govuk-frontend/dist/govuk/components/table";
+@use "govuk-frontend/dist/govuk/components/tag";
+@use "govuk-frontend/dist/govuk/components/warning-text";
+@use "govuk-frontend/dist/govuk/utilities";
+@use "govuk-frontend/dist/govuk/overrides";
+
+.site-header {
+  background: govuk-colour("black");
+  padding: govuk-spacing(3) 0;
+  border-bottom: 10px solid govuk-colour("blue");
+}
+
+.site-header__name {
+  @include govuk-font($size: 24, $weight: bold);
+  color: govuk-colour("white");
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+
+  &:focus {
+    @include govuk-focused-text;
+  }
+}
+
+.site-nav {
+  border-bottom: 1px solid $govuk-border-colour;
+  background: govuk-colour("white");
+}
+
+.site-nav__list {
+  @include govuk-font($size: 19);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 govuk-spacing(6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__item {
+  padding: govuk-spacing(3) 0;
+  border-bottom: 4px solid transparent;
+}
+
+.site-nav__item--active {
+  border-bottom-color: govuk-colour("blue");
+
+  .site-nav__link {
+    font-weight: bold;
+  }
+}
+
+.govuk-phase-banner {
+  margin-bottom: govuk-spacing(6);
+}
+
+section {
+  margin-top: govuk-spacing(8);
+}
+
+.isp-list__item {
+  padding: govuk-spacing(3) 0;
+  border-bottom: 1px solid $govuk-border-colour;
+}
+
+.isp-list__asn {
+  font-weight: normal;
+}
+
+.isp-switcher__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 govuk-spacing(4);
+}
+
+.prefix-list {
+  columns: 12em auto;
+  font-family: ui-monospace, "Courier New", monospace;
+}
+
+.source-line .govuk-tag {
+  vertical-align: baseline;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: govuk-spacing(4);
+
+  &:focus {
+    outline: $govuk-focus-width solid $govuk-focus-colour;
+  }
+}
+
+.page-column:has(.compare-table) {
+  width: 100%;
+}
+
+.bars {
+  max-width: 40em;
+}
+
+.bars__item {
+  margin-bottom: govuk-spacing(3);
+}
+
+.bars__label {
+  display: block;
+}
+
+.bars__track {
+  display: block;
+  height: govuk-spacing(3);
+  background: govuk-colour("black", $variant: "tint-95");
+}
+
+.bars__fill {
+  display: block;
+  height: 100%;
+  background: govuk-colour("blue");
+}
+
+// Headings and main only take focus from script, after a page change or the skip link, so they do not need a focus ring.
+h1[tabindex="-1"]:focus,
+main[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.scroll-hint {
+  @include govuk-media-query($from: desktop) {
+    display: none;
+  }
+}
+
+.govuk-phase-banner {
+  margin-bottom: govuk-spacing(6);
+}
+
+.result {
+  margin-top: govuk-spacing(8);
+  padding-top: govuk-spacing(6);
+  border-top: 5px solid govuk-colour("blue");
+}
+
+.score {
+  border-left: 10px solid govuk-colour("blue");
+  padding-left: govuk-spacing(4);
+  margin-bottom: govuk-spacing(4);
+}
+
+.score__grade {
+  @include govuk-font($size: 80, $weight: bold);
+  margin: 0;
+  line-height: 1;
+}
+
+.findings {
+  margin-bottom: govuk-spacing(4);
+}
+
+.finding {
+  padding: govuk-spacing(3) 0;
+  border-bottom: 1px solid $govuk-border-colour;
+}
+
+.record-list code {
+  font-family: ui-monospace, "Courier New", monospace;
+  overflow-wrap: anywhere;
+}
+
+.data-note {
+  margin-top: govuk-spacing(6);
+  color: govuk-colour("black", $variant: "tint-25");
+}
+
+h2[tabindex="-1"]:focus,
+main[tabindex="-1"]:focus {
+  outline: none;
+}

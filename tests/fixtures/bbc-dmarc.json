@@ -1,0 +1,1 @@
+{"Status":0,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":[{"name":"_dmarc.bbc.co.uk","type":16}],"Answer":[{"name":"_dmarc.bbc.co.uk","type":16,"TTL":88,"data":"\"v=DMARC1;p=reject;aspf=s;adkim=s;pct=100;fo=0;ri=86400; rua=mailto:dmarc_agg@vali.email;\""}]}
