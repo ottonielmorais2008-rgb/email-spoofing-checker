@@ -1,0 +1,41 @@
+{
+  "name": "email-spoofing-checker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Check the SPF, DMARC and DKIM records of a domain and get plain-English fixes based on NCSC anti-spoofing guidance.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "govuk-frontend": "^6.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
+    "eslint": "^9.39.5",
+    "jsdom": "^31.3.0",
+    "sass": "^1.109.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

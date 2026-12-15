@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" class="govuk-template">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0c0c" />
+    <meta name="description" content="Check a domain's SPF, DMARC and DKIM records and get plain-English fixes based on NCSC anti-spoofing guidance." />
+    <meta property="og:title" content="Email spoofing checker" />
+    <meta property="og:description" content="Check SPF, DMARC and DKIM records for a domain." />
+    <meta property="og:type" content="website" />
+    <title>Email spoofing checker</title>
+  </head>
+  <body class="govuk-template__body">
+    <script>
+      document.body.className += " js-enabled" + ("noModule" in HTMLScriptElement.prototype ? " govuk-frontend-supported" : "");
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
