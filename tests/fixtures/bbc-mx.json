@@ -1,0 +1,1 @@
+{"Status":0,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":[{"name":"bbc.co.uk","type":15}],"Answer":[{"name":"bbc.co.uk","type":15,"TTL":36,"data":"10 cluster1.eu.messagelabs.com."},{"name":"bbc.co.uk","type":15,"TTL":36,"data":"20 cluster1a.eu.messagelabs.com."}]}
