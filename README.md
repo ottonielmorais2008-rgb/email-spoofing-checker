@@ -1,5 +1,7 @@
 # Email spoofing checker
 
+**Live site:** https://email-spoofing-checker.vercel.app
+
 Check whether a domain is protected against email spoofing. Enter a domain and, optionally, a DKIM selector. The checker reads the domain's SPF, DMARC and DKIM records from DNS, validates them, and gives a grade with plain-English fixes based on the [NCSC email security and anti-spoofing guidance](https://www.ncsc.gov.uk/collection/email-security-and-anti-spoofing).
 
 Built with React, TypeScript and [GOV.UK Frontend](https://frontend.design-system.service.gov.uk/) styles. It is an independent portfolio project, not an NCSC service, and not affiliated with the NCSC, GOV.UK or Cloudflare.
@@ -81,6 +83,27 @@ Scripts: `npm run dev`, `npm run build`, `npm run preview`, `npm test`, `npm run
 | `tests/app.test.tsx` | 25 | The page in jsdom: validation, results, DKIM selector, loading, not found, DNS errors and retry, focus, plus 8 axe-core checks (empty form, errors, loading, strong domain with DKIM, weak domain, not found, DNS error, parked domain) |
 
 Also run and passing: `tsc --noEmit`, `eslint .` and `vite build`.
+
+### Live accessibility check
+
+On 16 December 2026, axe-core 4.14.1 was run in headless Chrome against the deployed site, with the WCAG 2.0 and 2.1 A and AA rules and best-practice rules. **14 states, 0 violations and 0 items needing review:**
+
+1. empty form
+2. validation error: empty domain
+3. validation error: invalid domain
+4. good domain: gov.uk, no DKIM selector
+5. github.com, DMARC quarantine
+6. DKIM selector: github.com with `selector1`
+7. DKIM selector that does not exist
+8. domain that does not send mail: example.com
+9. domain that does not exist
+10. weak domain (simulated records: `+all` and `p=none`)
+11. DNS service error (simulated HTTP 503)
+12. DNS service unreachable (simulated network failure)
+13. loading (requests held open)
+14. 375 px mobile screen, github.com with DKIM and the records open
+
+The real DNS lookups in this run all answered 200 with `access-control-allow-origin: *`. The weak domain and the two DNS failures were simulated by intercepting the DNS requests.
 
 ### Not yet tested
 
